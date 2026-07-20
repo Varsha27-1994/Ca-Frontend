@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ca-navy: #0c2d5a;
+  --color-ca-navy-dark: #071a33;
+  --color-ca-blue: #1a4a7a;
+  --color-ca-green: #25d366;
+  --color-ca-gold: #c9a227;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-serif: "Poppins", system-ui, sans-serif;
+  --animate-fade-up: fade-up 0.45s ease-out both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-slide-in-right: slide-in-right 0.4s ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 w-full overflow-x-hidden font-sans text-gray-700 antialiased;
+    font-family: "Poppins", system-ui, sans-serif;
+  }
+
+  #root {
+    @apply w-full min-w-0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: "Poppins", system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans text-ca-navy;
+  }
+}
+
+@layer utilities {
+  .clip-chevron {
+    clip-path: polygon(0 100%, 0 0, 100% 100%);
+  }
+
+  .animate-fade-up {
+    animation: var(--animate-fade-up);
+  }
+
+  .animate-fade-in {
+    animation: var(--animate-fade-in);
+  }
+
+  .animate-slide-in-right {
+    animation: var(--animate-slide-in-right);
+  }
+}
