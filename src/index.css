@@ -55,7 +55,11 @@
   }
 
   #root {
-    @apply w-full min-w-0;
+    @apply w-full min-w-0 max-w-full;
+  }
+
+  img {
+    @apply max-w-full h-auto;
   }
 
   h1,

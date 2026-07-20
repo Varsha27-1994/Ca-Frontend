@@ -16,7 +16,7 @@ export default function WhatsAppModal() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 left-6 z-50 flex items-center gap-2 rounded-full bg-ca-green px-4 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+        className="fixed bottom-4 left-3 z-50 flex items-center gap-2 rounded-full bg-ca-green px-3 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl sm:bottom-6 sm:left-6 sm:px-4 sm:py-3"
         aria-label="Open WhatsApp chat"
       >
         <MessageCircle className="h-5 w-5" />

@@ -5,13 +5,7 @@ import { navigation } from '../../data/navigation'
 import { siteConfig } from '../../data/siteConfig'
 
 const navLinkClass =
-  'group relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[13px] font-bold uppercase tracking-wide text-ca-navy transition-colors duration-300 hover:text-ca-blue xl:px-3.5 xl:text-[15px]'
-
-function NavUnderline() {
-  return (
-    <span className="absolute bottom-0 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-ca-navy transition-all duration-300 ease-out group-hover:w-full" />
-  )
-}
+  'relative inline-flex items-center gap-0.5 whitespace-nowrap px-1.5 py-2 text-[11px] font-bold uppercase tracking-wide text-ca-navy transition-colors duration-200 hover:text-ca-blue xl:gap-1 xl:px-2.5 xl:text-[13px] 2xl:px-3 2xl:text-sm'
 
 function NavDropdown({ item }) {
   const [open, setOpen] = useState(false)
@@ -21,12 +15,11 @@ function NavDropdown({ item }) {
       <NavLink
         to={item.href}
         className={({ isActive }) =>
-          `${navLinkClass} ${isActive ? 'text-ca-blue' : ''}`
+          `${navLinkClass} ${isActive ? 'text-ca-blue after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-ca-navy' : ''}`
         }
         end={item.href === '/'}
       >
         {item.label}
-        <NavUnderline />
       </NavLink>
     )
   }
@@ -37,43 +30,34 @@ function NavDropdown({ item }) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <Link
-        to={item.href}
-        className={navLinkClass}
-        onClick={() => setOpen(false)}
-      >
+      <Link to={item.href} className={navLinkClass} onClick={() => setOpen(false)}>
         {item.label}
         <ChevronDown
-          className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          className={`h-3 w-3 shrink-0 transition-transform duration-300 xl:h-3.5 xl:w-3.5 ${open ? 'rotate-180' : ''}`}
         />
-        <NavUnderline />
       </Link>
 
       <div
-        className={`absolute left-1/2 top-full z-50 w-[min(90vw,760px)] -translate-x-1/2 pt-3 transition-all duration-300 ${
+        className={`absolute left-1/2 top-full z-50 w-[min(92vw,720px)] -translate-x-1/2 pt-2 transition-all duration-300 ${
           open
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
       >
-        <div className="overflow-hidden rounded-xl border border-gray-100 bg-white p-6 shadow-2xl shadow-ca-navy/10">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {item.children.map((group, groupIndex) => (
-              <div
-                key={group.title}
-                className="animate-fade-up"
-                style={{ animationDelay: `${groupIndex * 60}ms` }}
-              >
+        <div className="overflow-hidden rounded-xl border border-gray-100 bg-white p-5 shadow-2xl shadow-ca-navy/10">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {item.children.map((group) => (
+              <div key={group.title}>
                 <h4 className="mb-3 border-b border-gray-100 pb-2 text-xs font-bold uppercase tracking-wider text-ca-blue">
                   {group.title}
                 </h4>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {group.items.map((link) => (
                     <li key={link.label}>
                       <Link
                         to={link.href}
                         onClick={() => setOpen(false)}
-                        className="block text-sm font-medium text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-ca-navy"
+                        className="block text-sm font-medium text-gray-600 transition-all hover:translate-x-1 hover:text-ca-navy"
                       >
                         {link.label}
                       </Link>
@@ -89,7 +73,7 @@ function NavDropdown({ item }) {
   )
 }
 
-function MobileNavItem({ item, onClose, index }) {
+function MobileNavItem({ item, onClose }) {
   const [open, setOpen] = useState(false)
 
   if (!item.children) {
@@ -97,8 +81,7 @@ function MobileNavItem({ item, onClose, index }) {
       <Link
         to={item.href}
         onClick={onClose}
-        className="animate-fade-up block border-b border-gray-100 px-5 py-4 text-base font-bold uppercase tracking-wide text-ca-navy"
-        style={{ animationDelay: `${index * 40}ms` }}
+        className="block border-b border-gray-100 px-4 py-3.5 text-sm font-bold uppercase tracking-wide text-ca-navy"
       >
         {item.label}
       </Link>
@@ -106,30 +89,27 @@ function MobileNavItem({ item, onClose, index }) {
   }
 
   return (
-    <div
-      className="animate-fade-up border-b border-gray-100"
-      style={{ animationDelay: `${index * 40}ms` }}
-    >
+    <div className="border-b border-gray-100">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between px-5 py-4 text-base font-bold uppercase tracking-wide text-ca-navy"
+        className="flex w-full items-center justify-between px-4 py-3.5 text-sm font-bold uppercase tracking-wide text-ca-navy"
       >
         {item.label}
         <ChevronDown
-          className={`h-5 w-5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
         />
       </button>
       <div
-        className={`overflow-hidden bg-gray-50 transition-all duration-300 ease-out ${
-          open ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+        className={`overflow-hidden bg-gray-50 transition-all duration-300 ${
+          open ? 'max-h-[640px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="px-5 pb-4">
+        <div className="px-4 pb-4">
           <Link
             to={item.href}
             onClick={onClose}
-            className="mb-2 block text-sm font-bold text-ca-blue"
+            className="mb-2 block pt-1 text-sm font-bold text-ca-blue"
           >
             View all {item.label}
           </Link>
@@ -177,68 +157,79 @@ export default function Navbar() {
     }
   }, [mobileOpen])
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 1280) setMobileOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   return (
     <header
-      className={`sticky top-0 z-40 w-full bg-white transition-all duration-300 ${
-        scrolled ? 'shadow-lg shadow-ca-navy/8' : 'shadow-sm'
+      className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-300 ${
+        scrolled ? 'shadow-lg shadow-ca-navy/10' : 'shadow-sm'
       }`}
     >
-      <div className="flex w-full flex-nowrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8 xl:gap-4 xl:px-10">
+      {/* ONE LINE: logo + nav links + call us */}
+      <div className="flex h-[70px] w-full flex-row flex-nowrap items-center gap-2 px-3 sm:h-[76px] sm:px-4 md:gap-3 md:px-5 lg:px-6 xl:px-8">
+        {/* Logo */}
         <Link
           to="/"
-          className="group flex shrink-0 items-center gap-3 transition-transform duration-300 hover:scale-[1.02]"
+          className="flex shrink-0 flex-row items-center gap-2"
+          onClick={() => setMobileOpen(false)}
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ca-navy bg-white transition-colors duration-300 group-hover:border-ca-blue group-hover:bg-ca-navy md:h-14 md:w-14">
-            <span className="text-xs font-bold leading-tight text-ca-navy transition-colors duration-300 group-hover:text-white md:text-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ca-navy sm:h-11 sm:w-11">
+            <span className="text-center text-[9px] font-bold leading-tight text-ca-navy sm:text-[10px]">
               CA
               <br />
-              <span className="text-[8px] font-semibold text-ca-gold md:text-[9px]">
-                INDIA
-              </span>
+              <span className="text-[6px] text-ca-gold sm:text-[7px]">INDIA</span>
             </span>
           </div>
-          <div>
-            <p className="whitespace-nowrap text-xl font-bold leading-tight text-ca-navy md:text-2xl">
+          <div className="hidden min-[400px]:block">
+            <p className="whitespace-nowrap text-base font-bold leading-none text-ca-navy sm:text-lg md:text-xl">
               {siteConfig.firmName}
             </p>
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-green-700 md:text-xs">
+            <p className="mt-0.5 whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.14em] text-green-700 sm:text-[9px] md:text-[10px]">
               {siteConfig.tagline}
             </p>
           </div>
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
+        {/* Desktop nav — same line */}
+        <nav className="ml-auto hidden h-full flex-row flex-nowrap items-center xl:flex">
           {navigation.map((item) => (
             <NavDropdown key={item.label} item={item} />
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
+        {/* CTA + hamburger */}
+        <div className="ml-auto flex shrink-0 flex-row items-center gap-2 xl:ml-2">
           <a
             href={`https://wa.me/${siteConfig.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-ca-navy px-4 py-2.5 text-sm font-bold whitespace-nowrap text-white shadow-md shadow-ca-navy/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-ca-blue hover:shadow-lg sm:flex"
+            className="hidden flex-row items-center gap-1.5 rounded-full bg-ca-navy px-3 py-2 text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-ca-blue sm:inline-flex md:px-4"
           >
-            <MessageCircle className="h-4 w-4 shrink-0" />
-            <span className="hidden 2xl:inline">{siteConfig.phone}</span>
-            <span className="2xl:hidden">Call Us</span>
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+            Call Us
           </a>
 
           <button
             type="button"
-            className="rounded-lg p-2 text-ca-navy transition-colors duration-200 hover:bg-gray-100 xl:hidden"
+            className="inline-flex rounded-lg p-2 text-ca-navy hover:bg-gray-100 xl:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
+      {/* Mobile menu */}
       <div
-        className={`fixed inset-0 top-[73px] z-30 bg-black/40 transition-opacity duration-300 xl:hidden ${
+        className={`fixed inset-0 top-[70px] z-30 bg-black/40 transition-opacity duration-300 xl:hidden sm:top-[76px] ${
           mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setMobileOpen(false)}
@@ -246,18 +237,17 @@ export default function Navbar() {
       />
 
       <div
-        className={`absolute left-0 right-0 top-full z-40 origin-top border-t border-gray-100 bg-white shadow-xl transition-all duration-300 ease-out xl:hidden ${
+        className={`absolute left-0 right-0 top-full z-40 max-h-[80vh] overflow-y-auto border-t border-gray-100 bg-white shadow-xl transition-all duration-300 xl:hidden ${
           mobileOpen
-            ? 'pointer-events-auto scale-y-100 opacity-100'
-            : 'pointer-events-none scale-y-95 opacity-0'
+            ? 'pointer-events-auto translate-y-0 opacity-100'
+            : 'pointer-events-none -translate-y-1 opacity-0'
         }`}
       >
-        <nav className="max-h-[75vh] overflow-y-auto py-1">
-          {navigation.map((item, index) => (
+        <nav>
+          {navigation.map((item) => (
             <MobileNavItem
               key={item.label}
               item={item}
-              index={index}
               onClose={() => setMobileOpen(false)}
             />
           ))}
@@ -265,7 +255,7 @@ export default function Navbar() {
         <div className="border-t border-gray-100 p-4">
           <a
             href={`https://wa.me/${siteConfig.whatsapp}`}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-ca-navy py-3.5 text-sm font-bold text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-ca-navy py-3 text-sm font-bold text-white"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp: {siteConfig.phone}
